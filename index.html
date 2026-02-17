@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HBD For U ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  overflow:hidden;
+  text-align:center;
+}
+
+/* stiker */
+.sticker{
+  position:absolute;
+  width:90px;
+  animation:floatSticker linear infinite;
+  filter:drop-shadow(0 0 6px rgba(0,0,0,0.35));
+  z-index:1;
+}
+
+@keyframes floatSticker{
+  from{transform:translateY(100vh) rotate(0deg);}
+  to{transform:translateY(-10vh) rotate(360deg);}
+}
+
+/* layar awal */
+#start{
+  color:white;
+  z-index:2;
+}
+
+.bigText{
+  font-size:32px;
+  font-weight:bold;
+  text-shadow:0 0 15px white;
+  margin-bottom:20px;
+}
+
+button{
+  padding:15px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:white;
+  color:#ff4f81;
+  cursor:pointer;
+  box-shadow:0 0 15px rgba(255,255,255,.8);
+  transition:all .25s ease;
+  position:relative;
+}
+
+button:hover{ transform:scale(1.1); }
+
+/* kartu */
+.card{
+  display:none;
+  background:white;
+  width:200px;
+  padding:20px;
+  border-radius:20px;
+  box-shadow:0 15px 35px rgba(0,0,0,.3);
+  animation:fade 1.5s ease forwards;
+  z-index:2;
+}
+
+.card img{
+  width:100%;
+  border-radius:15px;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:scale(.8);}
+  to{opacity:1; transform:scale(1);}
+}
+
+/* love & balon */
+.float{
+  position:absolute;
+  animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(100vh); opacity:1;}
+  to{transform:translateY(-10vh); opacity:0;}
+}
+/* ===== RESPONSIVE HP ===== */
+@media (max-width:600px){
+
+  body{
+    padding:15px;
+  }
+
+  .bigText{
+    font-size:22px;
+  }
+
+  button{
+    font-size:16px;
+    padding:12px 20px;
+  }
+
+  .card{
+    width:90%;
+    max-width:320px;
+  }
+
+  .card img{
+    width:100%;
+  }
+
+  .sticker{
+    width:60px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="start">
+  <div class="bigText">
+    Selamat Ulang Tahun Sayang ❤️
+  </div>
+  <button onclick="openLove()">Buka Surat Ini 💌</button>
+</div>
+
+<div class="card" id="card">
+  <img src="WhatsApp Image 2026-02-14 at 00.33.30.jpeg">
+  <h2>Aku Sayang Kamu ❤️</h2>
+  <p>
+    Yeayy Selamat Ulang Tahun Mauraa, semoga harimu penuh cinta dan tawa.
+    Walaupun suka hilang-hilangan but I still love you 💕
+  </p>
+</div>
+
+<audio id="music" src="tiktokio.com1771347533_luTiBq8ZQNtth8Mx1y5l.mp3"></audio>
+<audio id="pop" src="kids-saying-yay-sound-effect_3.mp3"></audio>
+
+<script>
+
+/* tombol kabur */
+let clickCount=0;
+
+function openLove(){
+
+  const btn=document.querySelector("button");
+  clickCount++;
+
+  if(clickCount<5){
+
+    const scale=1+Math.random()*0.6;
+    const x=(Math.random()*200)-100;
+    const y=(Math.random()*200)-100;
+
+    btn.style.transform=`scale(${scale}) translate(${x}px,${y}px)`;
+    btn.innerText="Buka Surat Ini 💌";
+
+    return;
+  }
+
+  document.getElementById("start").style.display="none";
+  document.getElementById("card").style.display="block";
+
+  document.getElementById("music").play();
+  document.getElementById("pop").play();
+
+  setInterval(love,400);
+  setInterval(balloon,800);
+}
+
+/* stiker */
+const stickers=[
+  "videoframe_4588.png",
+  "af85cd30bedffbb5779005ceef09b38c.jpg",
+  "a6f35113c569a660af3f99155018dfd0.jpg",
+  "f928aeb9431bcb435dfbd7543d025663.jpg"
+];
+
+function createSticker(){
+
+  const file=stickers[Math.floor(Math.random()*stickers.length)];
+  const s=document.createElement("img");
+  s.src=file;
+  s.className="sticker";
+
+  const side=Math.random()<0.5;
+
+  if(side){
+    s.style.left=Math.random()*15+"vw";
+  }else{
+    s.style.left=85+Math.random()*15+"vw";
+  }
+
+  s.style.animationDuration=(Math.random()*6+6)+"s";
+
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),12000);
+}
+
+setInterval(createSticker,1500);
+
+/* love */
+function love(){
+  const el=document.createElement("div");
+  el.className="float";
+  el.innerHTML="❤️";
+  el.style.left=Math.random()*100+"vw";
+  el.style.fontSize=(Math.random()*20+15)+"px";
+  el.style.animationDuration=(Math.random()*3+3)+"s";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),6000);
+}
+
+/* balon */
+function balloon(){
+  const el=document.createElement("div");
+  el.className="float";
+  el.innerHTML="🎈";
+  el.style.left=Math.random()*100+"vw";
+  el.style.animationDuration=(Math.random()*4+4)+"s";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),8000);
+}
+
+</script>
+
+</body>
+</html>
